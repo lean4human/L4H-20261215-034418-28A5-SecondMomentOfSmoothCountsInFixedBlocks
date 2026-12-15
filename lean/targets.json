@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "1129ad072c30a6088948167cf18a569b39272fb987fa8b449144e3b8ae8ec0ec",
-      "source": {
-        "revision": "5f5d62cf4ba8cd1a3bea4d8b4205957b8445ee65",
-        "path": "README.md",
-        "sha256": "40b66194474085b20ddc4c5fdf2da54713427aa14ec0aaa380431c399b02ce26",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 273, equation (5) and the preceding first-moment display. See page 271 for the count in a block and page 272, equation (2), for the constant.",
-        "prior_credit": "Paul Erdős suggested the second-moment identity. At block length one the count is an indicator, so its square equals the count. The first-moment limit on page 273 and the explicit constant on page 272 directly refute the fixed-length identity."
-      },
       "reading": {
         "en": {
           "statement": "Does the following second-moment limit hold for every fixed block length and exponent?\n\n$$\\lim_{k\\to\\infty}\\frac{1}{r^2 k^\\alpha}\\sum_{n=1}^{\\lfloor k^\\alpha\\rfloor}g(n,k,r)^2=c_\\alpha^2.$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于固定长度整数块中光滑数计数的二阶矩命题",
           "value": "明确固定块长下二阶矩等式的量词与归一化，使原式可由具体反例判定。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "r=1 和 α=1 都在定义域内。实截止转换为向下取整后的闭区间。自然数 k=0 的初值对趋向无穷的极限无影响。",
+        "correspondence": {
+          "conclusion": "从 n=1 到 ⌊k^α⌋ 对 g(n,k,r) 逐项平方并求和，再除以 r²k^α。目标要求该序列在 k→∞ 时趋于 c_α²。",
+          "correspondence": "冻结稿和 Lean 对指数、两个整数闭区间、素因子阈值的不等号、两个平方和分母逐项对应。实数极限唯一性把 Lean 的 c 识别为原文的 c_α。",
+          "definitions": "第 271 页定义最大素因子、光滑数计数 U 和从 n+1 到 n+r 的块计数 g。第 272 页式（2）给出 U 除以 k^α 的极限。",
+          "hypotheses": "块长 r 是正整数，指数 α 是固定实数且 α≥1，阈值 k 取正整数。Lean 以任意满足式（2）所述极限关系的实数 c 表示 c_α。",
+          "reviewer": "site-review-i4vY7j4-9k0u9pSTc4K2cnhBhqhWyXo_OYXcYX_Ab2w",
+          "scope": "28A5 对应第 273 页的二阶矩等式。页首的乘积猜想计数整块都光滑的情形，具有自己的量词和结论。",
+          "source_statement": "印刷第 273 页式（5）承接前文的固定 r、α 和 k 趋于无穷。原刊以 “Independence arguments suggest” 引出等式，并记载 “but I could not prove (5).”"
+        },
+        "dependencies": "静态核对使用 Mathlib 的自然数最大素因子、有限闭区间、计数与实数极限。书面否证使用第 272 页式（2）和常数明式，以及第 273 页式（5）紧上方的一阶矩。",
+        "domains": "r、n、i、k 均用自然数，正性由显式下界或趋向无穷的尾部给出。α、c、k 的实数幂、归一化商和极限都取实数。",
+        "evidence": {
+          "audit_sha256": "8315bd0dcda00638f072da436c06d752d4d13627589568329e8dcf0f32d46846",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6dd49ba4db5584e7477b8c4987296e4442042d81e2069e92f080241c077acc90"
+        },
+        "nonvacuity": "第 272 页式（2）给出边际极限的存在，实数极限唯一。r=1 且 α=2 时其值为 1−log 2，两个正性前提和 Lean 的极限前提均满足。",
+        "preparer": "site-publication-5f5d62cf4ba8cd1a3bea4d8b4205957b8445ee65",
+        "reviewer": "site-review-i4vY7j4-9k0u9pSTc4K2cnhBhqhWyXo_OYXcYX_Ab2w",
+        "source_sha256": "40b66194474085b20ddc4c5fdf2da54713427aa14ec0aaa380431c399b02ce26",
+        "target_digest": "1129ad072c30a6088948167cf18a569b39272fb987fa8b449144e3b8ae8ec0ec"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 273, equation (5) and the preceding first-moment display. See page 271 for the count in a block and page 272, equation (2), for the constant.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős suggested the second-moment identity. At block length one the count is an indicator, so its square equals the count. The first-moment limit on page 273 and the explicit constant on page 272 directly refute the fixed-length identity.",
+        "revision": "5f5d62cf4ba8cd1a3bea4d8b4205957b8445ee65",
+        "sha256": "40b66194474085b20ddc4c5fdf2da54713427aa14ec0aaa380431c399b02ce26"
+      },
+      "state": "ready",
+      "target_digest": "1129ad072c30a6088948167cf18a569b39272fb987fa8b449144e3b8ae8ec0ec"
     }
   }
 }

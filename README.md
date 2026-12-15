@@ -8,7 +8,7 @@ $$\lim_{k\to\infty}\frac{1}{r^2 k^\alpha}\sum_{n=1}^{\lfloor k^\alpha\rfloor}g(n
 
 ## Source or original work
 
-Paul Erdős, Problems and results on consecutive integers, Publicationes Mathematicae Debrecen 23 (1976), 271–282. Printed page 273, equation (5), with the fixed block length and exponent used in the preceding paragraph.
+Paul Erdős, Problems and results on consecutive integers, Publicationes Mathematicae Debrecen 23 (1976), 271–282. Printed page 273, equation (5), with the fixed block length and exponent used in the preceding paragraph. The same paper gives the first-moment limit on printed page 273 and the explicit constant on printed page 272. Together they refute equation (5) at block length one and exponent two.
 
 ## Definitions and assumptions
 
@@ -22,7 +22,7 @@ Location: Printed page 273, equation (5) and the preceding first-moment display.
 
 Paul Erdős suggested the second-moment identity. At block length one the count is an indicator, so its square equals the count. The first-moment limit on page 273 and the explicit constant on page 272 directly refute the fixed-length identity.
 
-Previous manuscript commit: `004fef26b7d7f16ee4aefbd13020b8426074a59a`
+Previous manuscript commit: `cef2c59ab3ed84f93ca85ff04c72d639ff527a9a`
 
 ## 中文题名
 
@@ -40,7 +40,7 @@ $$\lim_{k\to\infty}\frac{1}{r^2 k^\alpha}\sum_{n=1}^{\lfloor k^\alpha\rfloor}g(n
 
 ## 中文来源说明
 
-Paul Erdős, Problems and results on consecutive integers, Publicationes Mathematicae Debrecen 23 (1976), 271–282. 印刷第 273 页式（5），沿用同段前文固定块长和指数的读法。
+Paul Erdős, Problems and results on consecutive integers, Publicationes Mathematicae Debrecen 23 (1976), 271–282. 印刷第 273 页式（5），沿用同段前文固定块长和指数的读法。 同篇原刊第 273 页给出一阶矩极限，第 272 页给出显式常数。两式共同否证式（5）在块长一、指数二的情形。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 

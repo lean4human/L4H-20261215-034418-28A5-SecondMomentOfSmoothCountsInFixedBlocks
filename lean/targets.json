@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-034418-28A5-SecondMomentOfSmoothCountsInFixedBlocks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "1129ad072c30a6088948167cf18a569b39272fb987fa8b449144e3b8ae8ec0ec",
+      "source": {
+        "revision": "004fef26b7d7f16ee4aefbd13020b8426074a59a",
+        "path": "README.md",
+        "sha256": "e511bc56c3d403899fdd31e6c3dbf17e83cc653f6aeb6593aed4466a1f9c91f2",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 273, equation (5) and the preceding first-moment display. See page 271 for the count in a block and page 272, equation (2), for the constant.",
+        "prior_credit": "Paul Erdős suggested the second-moment identity. At block length one the count is an indicator, so its square equals the count. The first-moment limit on page 273 and the explicit constant on page 272 directly refute the fixed-length identity."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the following second-moment limit hold for every fixed block length and exponent?\n\n$$\\lim_{k\\to\\infty}\\frac{1}{r^2 k^\\alpha}\\sum_{n=1}^{\\lfloor k^\\alpha\\rfloor}g(n,k,r)^2=c_\\alpha^2.$$",
+          "title": "Erdős’s second-moment claim for smooth numbers in fixed-length blocks",
+          "value": "Makes the fixed-length second-moment identity and its dependence on block length precise."
+        },
+        "zh": {
+          "statement": "对每个固定块长和指数，下列二阶矩极限是否成立？\n\n$$\\lim_{k\\to\\infty}\\frac{1}{r^2 k^\\alpha}\\sum_{n=1}^{\\lfloor k^\\alpha\\rfloor}g(n,k,r)^2=c_\\alpha^2.$$",
+          "title": "埃尔德什关于固定长度整数块中光滑数计数的二阶矩命题",
+          "value": "明确固定块长下二阶矩等式的量词与归一化，使原式可由具体反例判定。"
+        }
+      }
+    }
+  }
 }

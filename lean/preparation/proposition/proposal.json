@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a positive integer $r$ and a real number $\\alpha\\ge 1$. The limit is through positive integers $k$, with $r$ and $\\alpha$ fixed.",
+      "id": "fixed-parameters",
+      "lean_fragment": "∀ (r : ℕ) (α c : ℝ), 0 < r → 1 ≤ α →\n      let cutoff : ℕ → ℝ := fun k => (k : ℝ) ^ α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $P(m)$ for the largest prime factor of $m$ when $m>1$, and count $1$ as smooth. Let $U(x,k)=\\#\\{m\\in\\mathbb{Z}_{>0}: m\\le x,\\ P(m)\\le k\\}$ with that convention. Equation (2) defines $c_\\alpha=\\lim_{k\\to\\infty}U(k^\\alpha,k)/k^\\alpha$.",
+      "id": "marginal-density",
+      "lean_fragment": "let indices : ℕ → Finset ℕ := fun k => Finset.Icc 1 (Nat.floor (cutoff k))\n      Filter.Tendsto\n        (fun k : ℕ =>\n          (((indices k).filter (fun m => m.maxPrimeFac ≤ k)).card : ℝ) / cutoff k)\n        Filter.atTop (nhds c) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $g(n,k,r)=\\#\\{1\\le i\\le r:P(n+i)\\le k\\}$ as on printed page 271.",
+      "id": "block-count",
+      "lean_fragment": "let blockCount : ℕ → ℕ → ℕ := fun n k =>\n        ((Finset.Icc 1 r).filter (fun i => (n + i).maxPrimeFac ≤ k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following second-moment limit hold for every fixed block length and exponent?\n\n$$\\lim_{k\\to\\infty}\\frac{1}{r^2 k^\\alpha}\\sum_{n=1}^{\\lfloor k^\\alpha\\rfloor}g(n,k,r)^2=c_\\alpha^2.$$",
+      "id": "second-moment",
+      "lean_fragment": "Filter.Tendsto\n        (fun k : ℕ =>\n          Finset.sum (indices k) (fun n => (blockCount n k : ℝ) ^ (2 : ℕ)) /\n            ((r : ℝ) ^ (2 : ℕ) * cutoff k))\n        Filter.atTop (nhds (c ^ (2 : ℕ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5f5d62cf4ba8cd1a3bea4d8b4205957b8445ee65",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the block length, exponent, and normalization in Erdős’s display. For a block of length one the count is zero or one. At exponent two its second-moment limit is one minus the natural logarithm of two, which lies strictly between zero and one and differs from its square.",
+      "credit": "Paul Erdős proposed equation (5) and derived the first-moment limit on printed page 273 of Problems and results on consecutive integers (1976). On page 272 he credits de Bruijn and others for the density asymptotic in equation (2) and states the explicit constant through exponent two. The counterexample follows directly from those results.",
+      "motivation": "The claim asks whether the limiting squared proportion of smooth numbers in a fixed block equals the square of the limiting mean proportion.",
+      "statement": "Does the following second-moment limit hold for every fixed block length and exponent?\n\n$$\\lim_{k\\to\\infty}\\frac{1}{r^2 k^\\alpha}\\sum_{n=1}^{\\lfloor k^\\alpha\\rfloor}g(n,k,r)^2=c_\\alpha^2.$$",
+      "title": "Erdős’s second-moment claim for smooth numbers in fixed-length blocks"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定了原式的块长、指数、求和区间和归一化。块长为一时，计数只能为零或一。指数取二时，二阶矩极限为一减二的自然对数，严格介于零和一之间，因此与其平方不同。",
+      "credit": "保罗·埃尔德什在 1976 年的《Problems and results on consecutive integers》印刷第 273 页提出式（5），并给出上一行的一阶矩极限。第 272 页把式（2）的光滑数密度渐近式归于 de Bruijn 等人，并列出指数从一到二的显式常数。单点反例由这两处结果直接推出。",
+      "motivation": "原式问固定长度的整数块中，光滑数占比平方的平均值在极限下是否等于一阶矩极限的平方。",
+      "statement": "对每个固定块长和指数，下列二阶矩极限是否成立？\n\n$$\\lim_{k\\to\\infty}\\frac{1}{r^2 k^\\alpha}\\sum_{n=1}^{\\lfloor k^\\alpha\\rfloor}g(n,k,r)^2=c_\\alpha^2.$$",
+      "title": "埃尔德什关于固定长度整数块中光滑数计数的二阶矩命题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-034418-28A5-SecondMomentOfSmoothCountsInFixedBlocks",
+  "review_scope": {
+    "boundary_cases": "r=1 和 α=1 都在定义域内。实截止转换为向下取整后的闭区间。自然数 k=0 的初值对趋向无穷的极限无影响。",
+    "correspondence": {
+      "conclusion": "从 n=1 到 ⌊k^α⌋ 对 g(n,k,r) 逐项平方并求和，再除以 r²k^α。目标要求该序列在 k→∞ 时趋于 c_α²。",
+      "correspondence": "冻结稿和 Lean 对指数、两个整数闭区间、素因子阈值的不等号、两个平方和分母逐项对应。实数极限唯一性把 Lean 的 c 识别为原文的 c_α。",
+      "definitions": "第 271 页定义最大素因子、光滑数计数 U 和从 n+1 到 n+r 的块计数 g。第 272 页式（2）给出 U 除以 k^α 的极限。",
+      "hypotheses": "块长 r 是正整数，指数 α 是固定实数且 α≥1，阈值 k 取正整数。Lean 以任意满足式（2）所述极限关系的实数 c 表示 c_α。",
+      "reviewer": "site-review-i4vY7j4-9k0u9pSTc4K2cnhBhqhWyXo_OYXcYX_Ab2w",
+      "scope": "28A5 对应第 273 页的二阶矩等式。页首的乘积猜想计数整块都光滑的情形，具有自己的量词和结论。",
+      "source_statement": "印刷第 273 页式（5）承接前文的固定 r、α 和 k 趋于无穷。原刊以 “Independence arguments suggest” 引出等式，并记载 “but I could not prove (5).”"
+    },
+    "dependencies": "静态核对使用 Mathlib 的自然数最大素因子、有限闭区间、计数与实数极限。书面否证使用第 272 页式（2）和常数明式，以及第 273 页式（5）紧上方的一阶矩。",
+    "domains": "r、n、i、k 均用自然数，正性由显式下界或趋向无穷的尾部给出。α、c、k 的实数幂、归一化商和极限都取实数。",
+    "nonvacuity": "第 272 页式（2）给出边际极限的存在，实数极限唯一。r=1 且 α=2 时其值为 1−log 2，两个正性前提和 Lean 的极限前提均满足。",
+    "preparer": "site-publication-5f5d62cf4ba8cd1a3bea4d8b4205957b8445ee65",
+    "reviewer": "site-review-i4vY7j4-9k0u9pSTc4K2cnhBhqhWyXo_OYXcYX_Ab2w",
+    "source_sha256": "40b66194474085b20ddc4c5fdf2da54713427aa14ec0aaa380431c399b02ce26",
+    "target_digest": "1129ad072c30a6088948167cf18a569b39272fb987fa8b449144e3b8ae8ec0ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 273, equation (5) and the preceding first-moment display. See page 271 for the count in a block and page 272, equation (2), for the constant.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős suggested the second-moment identity. At block length one the count is an indicator, so its square equals the count. The first-moment limit on page 273 and the explicit constant on page 272 directly refute the fixed-length identity.",
+    "revision": "5f5d62cf4ba8cd1a3bea4d8b4205957b8445ee65",
+    "sha256": "40b66194474085b20ddc4c5fdf2da54713427aa14ec0aaa380431c399b02ce26"
+  },
+  "source_digest": "40b66194474085b20ddc4c5fdf2da54713427aa14ec0aaa380431c399b02ce26",
+  "sources": {
+    "README.md": {
+      "sha256": "40b66194474085b20ddc4c5fdf2da54713427aa14ec0aaa380431c399b02ce26"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  exact\n    ∀ (r : ℕ) (α c : ℝ), 0 < r → 1 ≤ α →\n      let cutoff : ℕ → ℝ := fun k => (k : ℝ) ^ α\n      let indices : ℕ → Finset ℕ := fun k => Finset.Icc 1 (Nat.floor (cutoff k))\n      Filter.Tendsto\n        (fun k : ℕ =>\n          (((indices k).filter (fun m => m.maxPrimeFac ≤ k)).card : ℝ) / cutoff k)\n        Filter.atTop (nhds c) →\n      let blockCount : ℕ → ℕ → ℕ := fun n k =>\n        ((Finset.Icc 1 r).filter (fun i => (n + i).maxPrimeFac ≤ k)).card\n      Filter.Tendsto\n        (fun k : ℕ =>\n          Finset.sum (indices k) (fun n => (blockCount n k : ℝ) ^ (2 : ℕ)) /\n            ((r : ℝ) ^ (2 : ℕ) * cutoff k))\n        Filter.atTop (nhds (c ^ (2 : ℕ)))\n)\n",
+    "state": "preparing",
+    "target_digest": "1129ad072c30a6088948167cf18a569b39272fb987fa8b449144e3b8ae8ec0ec"
+  },
+  "target_id": "proposition"
+}

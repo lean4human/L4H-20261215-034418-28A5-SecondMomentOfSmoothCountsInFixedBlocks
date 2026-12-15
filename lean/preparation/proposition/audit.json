@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "r=1、α=1 均可代入。自然数 k 可取零，改变这一初值不会改变在 atTop 的极限。",
+      "clause": "fixed-parameters",
+      "conclusion": "这一段把同一固定的块长和指数传入边际极限及二阶矩极限，固定读法与第 273 页一致。",
+      "definitions": "cutoff k 将自然数 k 转为实数后取实数 α 次幂，表示原刊的实数截止 k^α。",
+      "dependencies": "依赖第 273 页页首的固定参数括注、第 272 页式（2），以及 Lean 的自然数与实数幂。",
+      "hypotheses": "Lean 显式要求 0<r 和 1≤α，分别对应正整数块长与式（2）的固定实指数范围。",
+      "nonvacuity": "r=1、α=2 满足前两个前提，第 272 页式（2）还给出该指数的实际边际极限。",
+      "quantifiers": "任取自然数块长 r 和实数指数 α，固定二者后只令自然数阈值 k 趋于无穷。辅助实数 c 由边际极限关系确定。",
+      "scope_and_credit": "固定参数来自埃尔德什的印本文脉。录入目标采用同段前文固定块长的读法来表达式（5）。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正阈值下数字一按光滑数计入。实数截止恰为整数时包括该端点，非整数时取其下方最近的整数。",
+      "clause": "marginal-density",
+      "conclusion": "若该序列趋于 c， c 就可代替原刊的 c_α，二阶矩的右端也随之确定为 c²。",
+      "definitions": "indices 表示从一到向下取整截止的闭整数区间。按最大素因子不超过 k 过滤，基数转换为实数后除以 k^α。",
+      "dependencies": "依赖第 271 页的 U 定义、第 272 页式（2）、自然数最大素因子以及实数极限的唯一性。",
+      "hypotheses": "Tendsto 作为蕴含的前提，把 c 约束为 U(k^α,k)/k^α 的极限，正对应第 272 页式（2）。",
+      "nonvacuity": "第 272 页明确给出密度常数存在，且 α=2 时 c₂=1−log 2 严格介于零和一之间。",
+      "quantifiers": "每个固定 α 对应一列按自然数 k 索引的光滑数比例。全称实数 c 承载该列的唯一极限。",
+      "scope_and_credit": "书目归于原刊作者 Paul Erdős。式（2）的边际渐近式在该文中明确归于 de Bruijn 等人。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个位移端点 i=1 和 i=r 均包含。r=1 时区间只含一个位移，所以 g 只能为零或一。",
+      "clause": "block-count",
+      "conclusion": "过滤后的基数等于原文 g(n,k,r)，作为求和中的实数平方的底数。",
+      "definitions": "blockCount 统计满足 (n+i).maxPrimeFac≤k 的闭区间位移个数，对应 n+1 到 n+r。",
+      "dependencies": "依赖印刷第 271 页末段的 g 定义，以及 Lean 的有限闭区间、过滤和基数。",
+      "hypotheses": "块长为正而求和基点 n 至少为一，因此 n+i 至少为二，块内的最大素因子有通常含义。",
+      "nonvacuity": "长度一的块仍提供完整计数，零和一均满足 g²=g，因此该边界长度能检验普遍等式。",
+      "quantifiers": "对求和所用的每个 n 和阈值 k，在固定 r 下枚举所有从一到 r 的整数位移 i。",
+      "scope_and_credit": "埃尔德什定义的 g 统计块内各个光滑数。页首关于整块光滑的乘积猜想是另一条陈述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 r=1 则 r²=1 且 g²=g。α=2 时 k² 为整数，求和的右端点也与印本一致。",
+      "clause": "second-moment",
+      "conclusion": "Lean 要求二阶矩趋于边际密度的平方，与印刷第 273 页式（5）的等式和归一化逐项一致。",
+      "definitions": "先把每个块计数转成实数并平方，再对闭区间求和，整个和除以实数分母 r²k^α。",
+      "dependencies": "书面反例依赖印刷第 273 页式（5）上方的一阶矩，及第 272 页式（2）和 c₂ 的明式。实数极限唯一。",
+      "hypotheses": "前文的正块长、实指数范围和边际密度极限共同作用于式（5）。正阈值时分母为正。",
+      "nonvacuity": "在 r=1、α=2 的合法实例中，一阶矩与二阶矩相同且趋于 c₂。因 0<c₂<1，c₂²<c₂。",
+      "quantifiers": "实数极限针对每个固定正整数 r 和固定 α≥1，在所有充分大的自然数阈值 k 上求取。",
+      "scope_and_credit": "式（5）归于埃尔德什。反例是原刊一阶矩和密度常数的直接推论，覆盖 28A5 冻结全称命题的否证方向。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6dd49ba4db5584e7477b8c4987296e4442042d81e2069e92f080241c077acc90",
+  "repository": "lean4human/L4H-20261215-034418-28A5-SecondMomentOfSmoothCountsInFixedBlocks",
+  "reviewer_operation": "site-review-i4vY7j4-9k0u9pSTc4K2cnhBhqhWyXo_OYXcYX_Ab2w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 271 页给出 P、U 和 g 的定义。第 272 页式（2）确立 c_α，随后给出 1≤α≤2 时的明式。第 273 页明示 r 和 α 固定，给出一阶矩后提出式（5）。冻结目标保留该式的全称范围、两处平方、求和界与归一化。r=1、α=2 时逐项 g²=g，第 273 页一阶矩给出实际极限 c₂，第 272 页给出 0<c₂=1−log 2<1，所以实际极限与 c₂² 不等。一个满足前提的实例即可否证全称命题。",
+  "source_digest": "40b66194474085b20ddc4c5fdf2da54713427aa14ec0aaa380431c399b02ce26",
+  "target_id": "proposition"
+}
